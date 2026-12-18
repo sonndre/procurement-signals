@@ -77,6 +77,23 @@ def test_domain_intent_and_source_buyer_are_all_required() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    "item", ["serveringsvogner", "serveringsbrett", "serveringsutstyr"]
+)
+def test_serving_equipment_is_not_server_hardware(item: str) -> None:
+    text = f"Kommunen skal kjøpe nye {item} til sykehjemmet."
+    assert offline_candidates(chunk(text)) == []
+
+
+@pytest.mark.parametrize(
+    "item", ["server", "servere", "serverpark", "serverdrift", "serverinfrastruktur"]
+)
+def test_server_terms_still_reach_the_hosting_queue(item: str) -> None:
+    text = f"Kommunen skal anskaffe {item} til rådhuset."
+    (candidate,) = offline_candidates(chunk(text))
+    assert candidate.category == "IT operations and hosting"
+
+
 def test_abbreviations_and_ordinal_dates_stay_in_the_quote():
     quote = "Vi skal anskaffe nytt IAM-system for 2,5 mill. kroner innen 1. juni 2028."
     (candidate,) = offline_candidates(chunk(quote + " Neste sak gjelder kultur."))

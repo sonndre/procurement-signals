@@ -22,7 +22,8 @@ _CATEGORIES = {
         "new network equipment or related installation services",
     ),
     "IT operations and hosting": (
-        r"\b(?:ikt drift|it drift|server|datasenter|skytjenest)",
+        # Keep serverpark and serverdrift, but exclude food-service words like serveringsbrett.
+        r"\b(?:ikt drift|it drift|server(?!ing)|datasenter|skytjenest)",
         "additional hosting capacity or external IT operations support",
     ),
     "Security monitoring": (
