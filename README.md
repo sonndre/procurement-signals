@@ -6,7 +6,21 @@ Which municipal IT plans deserve a supplier’s attention? This Python CLI finds
 
 [Read the fictional budget](examples/fjordvik.pdf) · [See the one-item report](examples/report.md) · [Inspect the workflow](docs/workflow.md)
 
-## Try it in a minute
+## What six municipal budgets revealed in June 2026
+
+An earlier run ranked budget passages by weighted keywords. Extraction from the top passages produced **41 raw candidates**, including duplicates. Bodø yielded 13, Bergen 9, Lillestrøm 7, Kristiansand 6, Trondheim 6 and Stange 0.
+
+For **nine selected cases**, the reviewer checked the quote, timing, amounts and surrounding context in the source PDFs, then searched TED and manually checked Doffin.
+
+| Municipal source | What the budget said | What the June review found |
+| --- | --- | --- |
+| [Bodø, p. 144](https://bodo.kommune.no/_f/p1/ie3c008f4-ed12-484d-ae41-8c106e254d57/kommunedirektorens-forslag-til-budsjett-2026-og-ok-plan-26-29-tekstformat.pdf#page=144) | The current IT operations agreement could run until 9 January 2029. The proposal said tender preparations needed to start by 1 January 2027. | The searches found a 2021 notice tied to the existing agreement. They found no matching competition for its replacement. |
+| [Kristiansand, PDF p. 74](https://www.kristiansand.kommune.no/contentassets/712daaa8832d482180d6d7cfd9ef1c38/okonomiplan-2026-2029---kristiansand-kommune.pdf#page=74) (printed p. 69) | The plan called for replacing wireless access points and a firewall in 2027. | The searches found no matching notice. The equipment plan warranted monitoring. |
+| [Bergen, p. 573](https://www.bergen.kommune.no/api/rest/filer/V69301062#page=573) | Bergen proposed moving most core router spending into 2026. | The project had already started in October 2025. The spending shift was weak evidence of a new buying opportunity. |
+
+A search can miss a notice. These selected cases establish neither lead time nor accuracy. The [June review](docs/workflow.md#june-2026-municipal-review) used a different extraction process from the deterministic offline demo below.
+
+## Try the fictional demo in a minute
 
 From the repository root with Python 3.12 and uv, install the locked dependencies once. Setup may need internet access. The demo then works offline without credentials, models or services.
 
@@ -29,7 +43,7 @@ reject The neighbouring municipality is the buyer.
 
 Each run saves candidates, decisions and approvals in a fresh `runs/review-…/` folder. The approval note appears in `report.md`. Press Enter to skip. With no approvals, the CLI writes no report.
 
-## How often does it get the passage right?
+## Offline rules on 20 synthetic passages
 
 ```sh
 uv run --offline --locked python -m app.evals

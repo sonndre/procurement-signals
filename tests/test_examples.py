@@ -2,8 +2,10 @@
 
 import re
 from pathlib import Path
+from urllib.parse import urldefrag
 
 from app.extraction.local_text import extract_local_document
+from app.ingestion.municipal_budgets import DEFAULT_BUDGET_PDF_SOURCES
 from app.signals.models import ApprovedSignal, CandidateSignal, ReportItem
 from app.signals.review import (
     ReviewDecision,
@@ -13,17 +15,27 @@ from app.signals.review import (
 )
 
 
-def test_project_links_stay_in_the_checkout_and_resolve():
+def test_documentation_links_resolve_locally_or_cite_configured_budgets():
     root = Path.cwd().resolve()
+    budgets = {source.source_url for source in DEFAULT_BUDGET_PDF_SOURCES.values()}
     for page in (
         Path("README.md"),
         *Path("docs").glob("*.md"),
         *Path("examples").glob("*.md"),
     ):
         links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", page.read_text(encoding="utf-8"))
-        for link in links:
+        for link, fragment in map(urldefrag, links):
+            if link.startswith("https://"):
+                assert link in budgets, (page, link)
+                assert re.fullmatch(r"page=[1-9]\d*", fragment), (page, fragment)
+                continue
             target = (page.parent / link).resolve()
             assert target.is_relative_to(root) and target.exists(), (page, link)
+            if fragment:
+                headings = re.findall(
+                    r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.M
+                )
+                assert fragment in {h.lower().replace(" ", "-") for h in headings}
             # Windows can resolve wrong-case links that break on Linux.
             current = page.parent
             for part in Path(link).parts:

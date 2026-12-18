@@ -2,6 +2,14 @@
 
 A network supplier has limited time to follow up on possible projects. A school firewall proposal may justify checking the next budget vote. A contract signed last month, a standing licence extension or another municipality’s investment should stay out of that buyer’s watchlist.
 
+## June 2026 municipal review
+
+The [municipal findings](../README.md#what-six-municipal-budgets-revealed-in-june-2026) summarise an earlier research run. The pipeline ranked chunks by weighted lexical score, extracted candidates from the top chunks and located each quote in the PDF to recover its page. The review selected nine cases for closer inspection, including checks against TED and manual Doffin searches. Repeated budget lines could describe a single project. All seven Lillestrøm candidates were set aside during curation because cost changes and broad allocations gave too little evidence of a new purchase.
+
+The budget for [Bergen’s debt collection system, p. 575](https://www.bergen.kommune.no/api/rest/filer/V69301062#page=575) said the existing contract did not cover a cloud upgrade and the city would need to run a competition. The June search found a related prior information notice on Doffin (2026-107097). A supplier could follow that notice directly.
+
+Search results describe what the reviewer found in June. Coverage and timing can vary, and the nine cases were selected for follow-up. The offline commands below use fictional inputs and do not reproduce that run or contact notice services.
+
 ## Local review
 
 Run commands from the repository root after [setup](../README.md). This second example uses a short, fictional text file.
