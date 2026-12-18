@@ -1,0 +1,22 @@
+{
+  "source": {
+    "title": "Strategi for Eksempel kommune",
+    "buyer": "Eksempel kommune",
+    "source_type": "strategy_doc",
+    "document_date": "2026-01-15",
+    "source_file": "data/samples/sample_strategy.txt"
+  },
+  "buyer": "Eksempel kommune",
+  "category": "Identity and access management",
+  "source_type": "strategy_doc",
+  "evidence_quote": "Kommunen vurderer å anskaffe et nytt system for identitets- og tilgangsstyring i 2027.",
+  "confidence": "medium",
+  "procurement_stage": "future_need",
+  "timing_estimate": "2027 mentioned",
+  "timing_notes": "The planning year may change.",
+  "rationale": "The municipality may need a new access management system.",
+  "uncertainty_notes": "There is no decision on funding.",
+  "suggested_action": "Check the next investment plan.",
+  "page_number": 1,
+  "document_sha256": "9513d746e92a7886aebc2e334c28511a6e34e231518d16c15015e9ed4a52f99f"
+}

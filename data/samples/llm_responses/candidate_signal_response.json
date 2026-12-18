@@ -1,0 +1,44 @@
+{
+  "candidates": [
+    {
+      "source": {
+        "title": "Digitaliseringsstrategi 2026",
+        "source_type": "strategy_doc",
+        "source_url": "https://example.test/document",
+        "source_file": null,
+        "document_date": "2026-01-15"
+      },
+      "source_type": "strategy_doc",
+      "buyer": "Example kommune",
+      "category": "Cybersecurity",
+      "evidence_quote": "Kommunen skall styrke identitets- og tilgansstyring",
+      "confidence": "medium",
+      "timing_estimate": "Possible activity within 6-18 months.",
+      "timing_notes": "Timing is inferred from the planning document.",
+      "procurement_stage": "future_need",
+      "suggested_action": "Possible IAM modernization. Add this buyer to the account-planning watchlist and check future committee agendas.",
+      "uncertainty_notes": "Procurement route is not yet clear.",
+      "rationale": "The passage suggests possible future IAM-related work."
+    },
+    {
+      "source": {
+        "title": "Digitaliseringsstrategi 2026",
+        "source_type": "strategy_doc",
+        "source_url": "https://example.test/document",
+        "source_file": null,
+        "document_date": "2026-01-15"
+      },
+      "source_type": "strategy_doc",
+      "buyer": "Example kommune",
+      "category": "Case management",
+      "evidence_quote": "Kommunen skal kjøpe nytt sakssystem.",
+      "confidence": "low",
+      "timing_estimate": "Unknown.",
+      "timing_notes": "The response invents this and should be dropped.",
+      "procurement_stage": "future_need",
+      "suggested_action": "Do not use.",
+      "uncertainty_notes": "Ungrounded.",
+      "rationale": "This should be dropped by grounding."
+    }
+  ]
+}
